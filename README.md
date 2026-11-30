@@ -34,7 +34,7 @@ How much did you make today? How much did your company pay you? With insurance d
 </tr>
 <tr valign="top">
 <td width="50%">
-<a href="demos/taxes@zoom.avif">
+<a href="demos/taxes@2x.avif">
 <picture>
 <source media="(min-width: 1024px)" type="image/avif" srcset="demos/taxes@2x.avif">
 <source type="image/avif" srcset="demos/taxes.avif">
