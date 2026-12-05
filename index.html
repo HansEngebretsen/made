@@ -1402,6 +1402,12 @@ var m=["material-icons","material-symbols-outlined","material-symbols-rounded","
     </style>
 <style>
         /* the theme button: the same place and the same size in every theme, so a click never moves it (Hans, 29 Nov) */
+        /* the icon swap: the new one turns and grows in; the orange's juice squirts out after it */
+        #theme-toggle.swap > * { animation: icon-in .38s cubic-bezier(.2,.9,.3,1.25); }
+        #theme-toggle.swap .squirt path { stroke-dasharray: 1; animation: squirt .3s .18s ease-out backwards; }
+        @keyframes icon-in { from { opacity: 0; transform: rotate(-70deg) scale(.4); } }
+        @keyframes squirt { from { stroke-dashoffset: 1; } }
+        @media (prefers-reduced-motion: reduce) { #theme-toggle.swap > *, #theme-toggle.swap .squirt path { animation: none; } }
         #theme-toggle { box-sizing: border-box; width: 46px; height: 46px; padding: 0; display: grid; place-items: center; line-height: 0; }
         #theme-toggle > * { width: 1.875rem; height: 1.875rem; font-size: 1.875rem; line-height: 1; overflow: hidden; }
         @media (min-width: 1100px) { #theme-toggle { position: fixed; right: 1.5rem; top: calc(24px + clamp(-45px, 100svh - 610px, 192px) * 0.17 - 13px); } }
@@ -1431,7 +1437,7 @@ var m=["material-icons","material-symbols-outlined","material-symbols-rounded","
 <!-- Theme Toggle -->
 <button aria-label="Toggle Theme" class="floating-btn" id="theme-toggle">
 <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
-<svg class="orange-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="orange-slice-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round"><path d="M4.9 10.4h14.2M4.9 10.4a7.1 7.1 0 0 0 14.2 0"/><path d="M12 10.4v6.7M12 10.4l4.7 4.7M12 10.4l-4.7 4.7"/></g></mask></defs><g transform="rotate(-14 12 12) translate(0 -2)"><path d="M2 9h20a10 10 0 0 1-20 0Z" mask="url(#orange-slice-cut)"/></g></svg>
+<svg class="orange-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="orange-slice-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round"><path d="M4.9 10.4h14.2M4.9 10.4a7.1 7.1 0 0 0 14.2 0"/><path d="M12 10.4v6.7M12 10.4l4.7 4.7M12 10.4l-4.7 4.7"/></g></mask></defs><g transform="translate(0 2.2)"><g transform="rotate(-14 12 12) translate(0 -2)"><path d="M2 9h20a10 10 0 0 1-20 0Z" mask="url(#orange-slice-cut)"/></g><g class="squirt" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path pathLength="1" d="M7.4 6.2 5.3 3.2"/><path pathLength="1" d="M10.4 5.3 10.1 1.6"/><path pathLength="1" d="M13.4 4.6 15 1.4"/></g></g></svg>
 </button>
 <!-- Edit Mode Top Bar -->
 <div id="edit-bar">
@@ -1742,6 +1748,7 @@ var m=["material-icons","material-symbols-outlined","material-symbols-rounded","
         themeToggleBtn.addEventListener('click', () => {
             const choices = phone.matches ? THEMES.filter(t => t !== 'white') : THEMES;
             setTheme(choices[(choices.indexOf(shownTheme()) + 1) % choices.length]);
+            themeToggleBtn.classList.remove('swap'); void themeToggleBtn.offsetWidth; themeToggleBtn.classList.add('swap'); // replay the swap
             saveState();
         });
         phone.addEventListener('change', () => setTheme(theme)); // a turned tablet or resized window
